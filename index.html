@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Frontend · library vs framework · SPA/MPA · React, Vue, Angular</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f6fafe;
+      color: #1c3a4f;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1300px;
+      width: 100%;
+      padding: 0 1.8rem;
+    }
+
+    /* ---------- HEADER & NAVIGATION ---------- */
+    .site-header {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px -6px rgba(0,20,40,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      border-bottom: 1px solid rgba(70, 147, 177, 0.15);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #145c7a;
+    }
+    .logo i {
+      color: #2a9d8f;
+      font-size: 1.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1f566b;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 40px;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-links a:hover {
+      background: #e1f0f5;
+      color: #0e495c;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      background: linear-gradient(135deg, #e6f3f5 0%, #d4e9f0 100%);
+      border-radius: 48px;
+      padding: 2.5rem 2rem;
+      margin: 2rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #0a3847;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #1d5a6d;
+      max-width: 750px;
+    }
+
+    /* ---------- ARTICLE GRID / CARDS ---------- */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 650;
+      margin: 2.2rem 0 1rem;
+      color: #0f4457;
+      border-left: 10px solid #2a9d8f;
+      padding-left: 1.2rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .article-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 12px 26px -8px rgba(0,40,60,0.04);
+      transition: all 0.2s;
+      border: 1px solid rgba(210, 230, 240, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 35px -12px rgba(31, 100, 120, 0.1);
+      border-color: rgba(70, 170, 190, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .card-header i {
+      font-size: 2rem;
+      color: #226b7c;
+      background: #ebf5f7;
+      padding: 0.8rem;
+      border-radius: 20px;
+    }
+    .card-header h2 {
+      font-size: 1.6rem;
+      font-weight: 650;
+      color: #144c5e;
+    }
+
+    .card-content {
+      flex: 1;
+    }
+    .card-content p {
+      margin-bottom: 1rem;
+      color: #245b6a;
+    }
+
+    /* tables for comparisons */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .comp-table th {
+      background: #dbeef5;
+      color: #0a4656;
+      padding: 0.6rem 0.4rem;
+      font-weight: 600;
+    }
+    .comp-table td {
+      padding: 0.7rem 0.4rem;
+      border-bottom: 1px solid #d0e3eb;
+    }
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+    .badge {
+      background: #1e788c;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .highlight {
+      background: #f0f9fc;
+      padding: 1rem;
+      border-radius: 18px;
+      margin-top: 1rem;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      padding: 1.8rem 0;
+      border-top: 1px solid rgba(58, 118, 138, 0.2);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: #2a6273;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .header-content { flex-direction: column; gap: 0.6rem; }
+      .hero h1 { font-size: 1.9rem; }
+      .container { padding: 0 1rem; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-code-branch"></i>
+        <span>frontend·insight</span>
+      </div>
+      <div class="nav-links">
+        <a href="#react"><i class="fab fa-react"></i> React</a>
+        <a href="#spa-mpa"><i class="fas fa-globe"></i> SPA/MPA</a>
+        <a href="#compare"><i class="fas fa-scale-balanced"></i> vs</a>
+        <a href="#lib-vs-fw"><i class="fas fa-cubes"></i> Lib vs FW</a>
+        <a href="#dom"><i class="fas fa-tree"></i> DOM / vDOM</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero intro -->
+    <div class="hero">
+      <h1><i class="fas fa-pen-nib" style="color:#1f7a8c;"></i>  modern frontend · decoded</h1>
+      <p>Library vs framework · SPA & MPA · React, Vue, Angular, Next — explained in simple, visual cards.</p>
+    </div>
+    <section id="react">
+      <div class="section-title"><i class="fab fa-react" style="margin-right: 12px; color: #61dafb;"></i> What is React?</div>
+      <div class="card-grid">
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fab fa-react" style="color: #61dafb;"></i>
+            <h2>React · component library</h2>
+          </div>
+          <div class="card-content">
+            <p><strong>React</strong> (also called React.js) is an <span class="badge">open-source</span> JavaScript library for building user interfaces, developed and maintained by Facebook. It's based on components — reusable pieces of UI that manage their own state.</p>
+            <p>⚛️ <strong>Declarative:</strong> You describe what you want, and React updates the DOM efficiently.<br>
+            🧩 <strong>Component-based:</strong> Build encapsulated components that compose complex UIs.<br>
+            🚀 <strong>Virtual DOM:</strong> Improves performance by minimizing direct DOM manipulation.</p>
+            <div class="highlight">
+              <i class="fas fa-quote-left" style="color: #317a8e;"></i> React is not a full framework — it's a library focused on the view layer. You pair it with other libraries for routing, state management, etc.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="spa-mpa">
+      <div class="section-title"><i class="fas fa-globe"></i> SPA (Single‑Page Application)  vs  MPA (Multi‑Page Application)</div>
+      <div class="card-grid">
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fas fa-file-code"></i>
+            <h2>SPA · one page, dynamic</h2>
+          </div>
+          <div class="card-content">
+            <p><strong>Single‑Page Application</strong> loads a single HTML page and dynamically updates content as the user interacts. No full page reloads — smoother, app‑like experience.</p>
+            <p>✅ Faster navigation, less server load.<br>⚠️ Slower initial load, SEO challenges (but improved with SSR like Next.js).<br>📦 Examples: Gmail, Trello, React/Vue apps.</p>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fas fa-copy"></i>
+            <h2>MPA · traditional, multi‑page</h2>
+          </div>
+          <div class="card-content">
+            <p><strong>Multi‑Page Application</strong> reloads the entire page every time the user navigates. Each request returns a new page from the server.</p>
+            <p>✅ Better SEO out‑of‑the‑box, clear page boundaries.<br>⚠️ Slower navigation, more server round‑trips.<br>📦 Examples: Amazon, Wikipedia, most news sites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="compare">
+      <div class="section-title"><i class="fas fa-scale-balanced"></i> Angular · React · Vue · Next.js — comparison</div>
+      <div class="article-card" style="padding: 1.8rem;">
+        <div style="overflow-x: auto;">
+          <table class="comp-table">
+            <thead>
+              <tr><th>Feature</th><th>Angular</th><th>React</th><th>Vue</th><th>Next.js</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Type</td><td>Full framework</td><td>Library (UI)</td><td>Progressive framework</td><td>React framework</td></tr>
+              <tr><td>Learning curve</td><td>Steep</td><td>Moderate</td><td>Gentle</td><td>Moderate (React + SSR)</td></tr>
+              <tr><td>Data binding</td><td>Two-way</td><td>One-way</td><td>Two-way (via v-model)</td><td>Same as React</td></tr>
+              <tr><td>DOM</td><td>Real (incremental)</td><td>Virtual DOM</td><td>Virtual DOM</td><td>Virtual DOM + SSR</td></tr>
+              <tr><td>Preferred use</td><td>Enterprise, large‑scale</td><td>Flexible, SPAs, mobile</td><td>Small to large, approachable</td><td>SSR, SSG, SEO‑friendly React</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <p><i class="fas fa-info-circle" style="color: #1f7a8c;"></i> <strong>Next.js</strong> is not a direct competitor to Angular/React/Vue — it's a framework <em>built on top of React</em>, adding server‑side rendering, static site generation, and file‑based routing. Often compared because it solves React's CSR limitations.</p>
+        </div>
+      </div>
+    </section>
+    <section id="lib-vs-fw">
+      <div class="section-title"><i class="fas fa-cubes"></i> Library vs Framework — what's the difference?</div>
+      <div class="card-grid">
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fas fa-cube"></i>
+            <h2>Library</h2>
+          </div>
+          <div class="card-content">
+            <p>A <strong>library</strong> is a collection of helper functions / modules you can call when you want. You remain in control of the application flow.</p>
+            <p>🔹 Example: <strong>React</strong>, Lodash, jQuery.<br>🔹 "Inversion of Control" (IoC) is <em>not</em> present — you call the library.</p>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fas fa-cubes"></i>
+            <h2>Framework</h2>
+          </div>
+          <div class="card-content">
+            <p>A <strong>framework</strong> provides a skeleton and dictates the architecture. It calls your code (via hooks, lifecycle). The framework is in charge.</p>
+            <p>🔸 Examples: Angular, Next.js, Vue (though Vue is often called progressive).<br>🔸 IoC — the framework decides when to execute your code.</p>
+          </div>
+        </div>
+      </div>
+      <div class="highlight" style="margin: 0 0 2rem 0; background: #e7f2f5;">
+        <i class="fas fa-lightbulb"></i> <strong>Key distinction:</strong> With a library, you call it. With a framework, it calls you. React is a library; Angular is a framework. Next.js is a framework (extends React).
+      </div>
+    </section>
+    <section id="dom">
+      <div class="section-title"><i class="fas fa-tree"></i> DOM vs Virtual DOM — core of performant UI</div>
+      <div class="card-grid">
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fas fa-sitemap"></i>
+            <h2>Real DOM</h2>
+          </div>
+          <div class="card-content">
+            <p><strong>Document Object Model (DOM)</strong> is a tree representation of HTML. Browser provides API to manipulate it. Direct changes are slow because:</p>
+            <p>⚡ Layout reflow, repainting, and each update can be expensive.<br>📌 Every change immediately updates the visual representation.</p>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="card-header">
+            <i class="fas fa-code-branch"></i>
+            <h2>Virtual DOM</h2>
+          </div>
+          <div class="card-content">
+            <p><strong>Virtual DOM</strong> is a lightweight JavaScript copy of the real DOM. Libraries like React use it to:</p>
+            <p>🔹 <strong>Diffing:</strong> Compare previous and new vDOM trees.<br>🔹 <strong>Batching:</strong> Compute minimal set of changes and update real DOM in one go.<br>🚀 Much faster for complex interfaces.</p>
+          </div>
+        </div>
+      </div>
+      <div style="background: white; border-radius: 20px; padding: 1.6rem; margin-bottom: 1.5rem; border-left: 8px solid #2a9d8f;">
+        <i class="fas fa-microchip"></i> <strong>In a nutshell:</strong> Virtual DOM is an optimization technique — instead of touching the real DOM on every state change, you update the virtual representation, then efficiently patch the real DOM. <br>Vue also uses a Virtual DOM; Angular uses incremental DOM / real DOM with change detection.
+      </div>
+    </section>
+    <footer class="footer">
+      <div><i class="fas fa-bolt"></i> frontend·insight — written with clarity</div>
+      <div>
+        <span style="margin-right: 1rem;"><i class="fab fa-react"></i> React</span>
+        <span style="margin-right: 1rem;"><i class="fab fa-vuejs"></i> Vue</span>
+        <span style="margin-right: 1rem;"><i class="fab fa-angular"></i> Angular</span>
+        <span><i class="fas fa-next"></i> Next</span>
+      </div>
+    </footer>
+  </main>
+  <script>
+    (function() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    })();
+  </script>
+  
+</body>
+</html>
